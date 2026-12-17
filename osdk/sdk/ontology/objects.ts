@@ -1,5 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { FireHazardSurvey } from './objects/FireHazardSurvey.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { InspectionProposal } from './objects/InspectionProposal.js';
-export { ReinspectionSchedule } from './objects/ReinspectionSchedule.js';
+export { Cofog032ConceptNode } from './objects/Cofog032ConceptNode.js';
+export { Cofog032CrosswalkEdge } from './objects/Cofog032CrosswalkEdge.js';
+export { Cofog032Receipt } from './objects/Cofog032Receipt.js';
+export { Cofog032SchemeEntry } from './objects/Cofog032SchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
