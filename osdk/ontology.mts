@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,273 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objFireHazardSurvey = defineObject({
-  apiName: "FireHazardSurvey",
-  displayName: "Fire Hazard Survey",
-  pluralDisplayName: "Fire Hazard Surveys",
-  description: "A single on-site fire-hazard survey record produced by the inspection robot, capturing thermal, smoke, and vegetation-density measurements at a building or parcel.",
-  primaryKeyPropertyApiName: "surveyId",
-  titlePropertyApiName: "surveyId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objCofog032SchemeEntry = defineObject({
+  apiName: "Cofog032SchemeEntry",
+  displayName: "COFOG-03.2 Scheme Entry",
+  pluralDisplayName: "COFOG-03.2 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (COFOG-03.2).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    surveyId: str(),
-    buildingAddress: str(),
-    thermalPeakCelsius: dbl(),
-    smokeDensityIndex: dbl(),
-    vegetationDensityScore: dbl(),
-    surveyTimestamp: ts(),
-    robotId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objInspectionProposal = defineObject({
-  apiName: "InspectionProposal",
-  displayName: "Inspection Proposal",
-  pluralDisplayName: "Inspection Proposals",
-  description: "A propose-only coordination artifact emitted by the InspectionAdvisor, containing recommended inspection actions that require governor approval before execution.",
-  primaryKeyPropertyApiName: "proposalId",
-  titlePropertyApiName: "proposalId",
+export const objCofog032ConceptNode = defineObject({
+  apiName: "Cofog032ConceptNode",
+  displayName: "COFOG-03.2 Concept Node",
+  pluralDisplayName: "COFOG-03.2 Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    proposalId: str(),
-    proposedOperation: str(),
-    riskScore: dbl(),
-    confidenceLevel: dbl(),
-    proposalTimestamp: ts(),
-    requiresHumanApproval: bool(),
-    surveyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objGovernorDecision = defineObject({
-  apiName: "GovernorDecision",
-  displayName: "Governor Decision",
-  pluralDisplayName: "Governor Decisions",
-  description: "The outcome of the Fire-Risk Governor's twelve-check evaluation on a proposal, recording whether the proposal was approved, held, or rejected.",
-  primaryKeyPropertyApiName: "decisionId",
-  titlePropertyApiName: "decisionId",
+export const objCofog032CrosswalkEdge = defineObject({
+  apiName: "Cofog032CrosswalkEdge",
+  displayName: "COFOG-03.2 Crosswalk Edge",
+  pluralDisplayName: "COFOG-03.2 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting COFOG-03.2 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    decisionId: str(),
-    decisionOutcome: str(),
-    checksPassed: int(),
-    checksFailed: int(),
-    decisionTimestamp: ts(),
-    governorState: str(),
-    proposalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An append-only audit record in the immutable ledger, capturing every state transition and decision for full traceability.",
-  primaryKeyPropertyApiName: "ledgerEntryId",
-  titlePropertyApiName: "ledgerEntryId",
+export const objCofog032Receipt = defineObject({
+  apiName: "Cofog032Receipt",
+  displayName: "COFOG-03.2 Yataverse Receipt",
+  pluralDisplayName: "COFOG-03.2 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for COFOG-03.2.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    ledgerEntryId: str(),
-    eventSequence: int(),
-    eventType: str(),
-    eventPayloadHash: str(),
-    eventTimestamp: ts(),
-    actorIdentity: str(),
-    decisionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objReinspectionSchedule = defineObject({
-  apiName: "ReinspectionSchedule",
-  displayName: "Reinspection Schedule",
-  pluralDisplayName: "Reinspection Schedules",
-  description: "A scheduled follow-up inspection triggered by a hazard escalation, tracking the timeline and status of the reinspection cycle.",
-  primaryKeyPropertyApiName: "scheduleId",
-  titlePropertyApiName: "scheduleId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    scheduleId: str(),
-    originalSurveyId: str(),
-    scheduledDate: ts(),
-    urgencyLevel: str(),
-    scheduleStatus: str(),
-    isOverdue: bool(),
-    decisionId: str(),
-    surveyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkSurveyProducedProposal = defineLink({
-  apiName: "surveyProducedProposal",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objFireHazardSurvey,
+    object: objCofog032SchemeEntry,
     metadata: {
-      apiName: "proposals",
-      displayName: "proposals",
-      pluralDisplayName: "proposals",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objInspectionProposal,
+    object: objCofog032ConceptNode,
     metadata: {
-      apiName: "sourceSurvey",
-      displayName: "sourceSurvey",
-      pluralDisplayName: "sourceSurvey",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "surveyId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkProposalEvaluatedByGovernor = defineLink({
-  apiName: "proposalEvaluatedByGovernor",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objInspectionProposal,
+    object: objCofog032ConceptNode,
     metadata: {
-      apiName: "decisions",
-      displayName: "decisions",
-      pluralDisplayName: "decisions",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGovernorDecision,
+    object: objCofog032CrosswalkEdge,
     metadata: {
-      apiName: "evaluatedProposal",
-      displayName: "evaluatedProposal",
-      pluralDisplayName: "evaluatedProposal",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "proposalId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkDecisionRecordedInLedger = defineLink({
-  apiName: "decisionRecordedInLedger",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objGovernorDecision,
+    object: objCofog032SchemeEntry,
     metadata: {
-      apiName: "ledgerEntries",
-      displayName: "ledgerEntries",
-      pluralDisplayName: "ledgerEntries",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objCofog032Receipt,
     metadata: {
-      apiName: "sourceDecision",
-      displayName: "sourceDecision",
-      pluralDisplayName: "sourceDecision",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "decisionId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkHazardEscalationScheduled = defineLink({
-  apiName: "hazardEscalationScheduled",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "cofog032ToRepositoryAnchor",
   one: {
-    object: objGovernorDecision,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "reinspectionSchedules",
-      displayName: "reinspectionSchedules",
-      pluralDisplayName: "reinspectionSchedules",
+      apiName: "cofog032GovernedRecords",
+      displayName: "cofog032GovernedRecords",
+      pluralDisplayName: "cofog032GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objReinspectionSchedule,
+    object: objCofog032SchemeEntry,
     metadata: {
-      apiName: "triggeringDecision",
-      displayName: "triggeringDecision",
-      pluralDisplayName: "triggeringDecision",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "decisionId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkSurveyReferencedBySchedule = defineLink({
-  apiName: "surveyReferencedBySchedule",
+export const linkToCanonicalParent = defineLink({
+  apiName: "cofog032ToCanonicalParent",
   one: {
-    object: objFireHazardSurvey,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "reinspectionSchedules",
-      displayName: "reinspectionSchedules",
-      pluralDisplayName: "reinspectionSchedules",
+      apiName: "cofog032SchemeItems",
+      displayName: "cofog032SchemeItems",
+      pluralDisplayName: "cofog032SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objReinspectionSchedule,
+    object: objCofog032SchemeEntry,
     metadata: {
-      apiName: "originalSurvey",
-      displayName: "originalSurvey",
-      pluralDisplayName: "originalSurvey",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "surveyId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionLogInspectionRecord = defineCreateObjectAction({
-  objectType: objFireHazardSurvey,
-  apiName: "log-inspection-record",
-  displayName: "Log Inspection Record",
-  description: "Creates a new FireHazardSurvey record from robot sensor telemetry, capturing thermal, smoke, and vegetation-density measurements for a building or parcel.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objCofog032SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm COFOG-03.2 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    surveyId: reqStr(),
-    buildingAddress: reqStr(),
-    thermalPeakCelsius: reqDbl(),
-    smokeDensityIndex: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -304,17 +363,17 @@ export const actionLogInspectionRecord = defineCreateObjectAction({
   },
 });
 
-export const actionEmitInspectionProposal = defineCreateObjectAction({
-  objectType: objInspectionProposal,
-  apiName: "emit-inspection-proposal",
-  displayName: "Emit Inspection Proposal",
-  description: "Generates a propose-only InspectionProposal from the InspectionAdvisor based on survey data, computing risk score and confidence level for governor review.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objCofog032ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a COFOG-03.2 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    proposalId: reqStr(),
-    proposedOperation: reqStr(),
-    riskScore: reqDbl(),
-    confidenceLevel: reqDbl(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -323,55 +382,17 @@ export const actionEmitInspectionProposal = defineCreateObjectAction({
   },
 });
 
-export const actionRenderGovernorDecision = defineCreateObjectAction({
-  objectType: objGovernorDecision,
-  apiName: "render-governor-decision",
-  displayName: "Render Governor Decision",
-  description: "Executes the twelve governor checks against a proposal and produces a decision outcome (approve, hold, or reject) with full check-by-check results.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objCofog032CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from COFOG-03.2.",
   status: "active",
   parameterConfiguration: {
-    decisionId: reqStr(),
-    decisionOutcome: reqStr(),
-    checksPassed: reqInt(),
-    checksFailed: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAppendAuditLedgerEntry = defineCreateObjectAction({
-  objectType: objAuditLedgerEntry,
-  apiName: "append-audit-ledger-entry",
-  displayName: "Append Audit Ledger Entry",
-  description: "Appends a new immutable entry to the append-only audit ledger, recording the event type, payload hash, and actor identity for full traceability.",
-  status: "active",
-  parameterConfiguration: {
-    ledgerEntryId: reqStr(),
-    eventSequence: reqInt(),
-    eventType: reqStr(),
-    eventPayloadHash: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionScheduleReinspection = defineCreateObjectAction({
-  objectType: objReinspectionSchedule,
-  apiName: "schedule-reinspection",
-  displayName: "Schedule Reinspection",
-  description: "Creates a ReinspectionSchedule linked to an original survey and triggering decision, setting the planned date and urgency level for follow-up inspection.",
-  status: "active",
-  parameterConfiguration: {
-    scheduleId: reqStr(),
-    originalSurveyId: reqStr(),
-    scheduledDate: reqTs(),
-    urgencyLevel: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

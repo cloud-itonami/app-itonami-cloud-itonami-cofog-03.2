@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FireHazardSurvey } from './FireHazardSurvey.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Cofog032ConceptNode } from './Cofog032ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InspectionProposal {
+export namespace Cofog032CrosswalkEdge {
   export type PropertyKeys =
-    | 'confidenceLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalId'
-    | 'proposalTimestamp'
-    | 'proposedOperation'
-    | 'requiresHumanApproval'
-    | 'riskScore'
-    | 'surveyId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly decisions: GovernorDecision.ObjectSet;
-    readonly sourceSurvey: $SingleLinkAccessor<FireHazardSurvey>;
+    readonly sourceConcept: $SingleLinkAccessor<Cofog032ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceLevel: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace InspectionProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'MappingRelation'
      */
-    readonly proposalId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedOperation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedOperation: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanApproval'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requiresHumanApproval: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly riskScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SurveyId'
-     */
-    readonly surveyId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace InspectionProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InspectionProposal, InspectionProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Cofog032CrosswalkEdge, Cofog032CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionProposal.Props = keyof InspectionProposal.Props,
-  > = $Osdk.Instance<InspectionProposal, OPTIONS, K>;
+    K extends keyof Cofog032CrosswalkEdge.Props = keyof Cofog032CrosswalkEdge.Props,
+  > = $Osdk.Instance<Cofog032CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionProposal.Props = keyof InspectionProposal.Props,
+    K extends keyof Cofog032CrosswalkEdge.Props = keyof Cofog032CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InspectionProposal extends $ObjectTypeDefinition {
+export interface Cofog032CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InspectionProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Cofog032CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InspectionProposal.ObjectSet;
-    props: InspectionProposal.Props;
-    linksType: InspectionProposal.Links;
-    strictProps: InspectionProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'InspectionProposal';
-    description: 'A propose-only coordination artifact emitted by the InspectionAdvisor, containing recommended inspection actions that require governor approval before execution.';
-    displayName: 'Inspection Proposal';
+    objectSet: Cofog032CrosswalkEdge.ObjectSet;
+    props: Cofog032CrosswalkEdge.Props;
+    linksType: Cofog032CrosswalkEdge.Links;
+    strictProps: Cofog032CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Cofog032CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting COFOG-03.2 concepts to external registries.';
+    displayName: 'COFOG-03.2 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,42 @@ export interface InspectionProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decisions: $ObjectMetadata.Link<GovernorDecision, true>;
-      sourceSurvey: $ObjectMetadata.Link<FireHazardSurvey, false>;
+      sourceConcept: $ObjectMetadata.Link<Cofog032ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +217,33 @@ export interface InspectionProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'MappingRelation'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedOperation'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedOperation: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanApproval'
+       *   display name: 'TargetConceptCode'
        */
-      requiresHumanApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'TargetSchemeCode'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SurveyId'
-       */
-      surveyId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface InspectionProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.InspectionProposal';
+    rid: 'ri.Cofog032CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InspectionProposal = {
+export const Cofog032CrosswalkEdge = {
   type: 'object',
-  apiName: 'InspectionProposal',
+  apiName: 'Cofog032CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InspectionProposal',
+    rid: 'ri.Cofog032CrosswalkEdge',
   },
-} satisfies InspectionProposal & { internalDoNotUseMetadata: { rid: string } } as InspectionProposal;
+} satisfies Cofog032CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Cofog032CrosswalkEdge;

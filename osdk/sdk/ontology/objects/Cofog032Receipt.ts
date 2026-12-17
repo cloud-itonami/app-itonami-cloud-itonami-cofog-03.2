@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { FireHazardSurvey } from './FireHazardSurvey.js';
+import type { Cofog032SchemeEntry } from './Cofog032SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReinspectionSchedule {
+export namespace Cofog032Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decisionId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOverdue'
-    | 'originalSurveyId'
-    | 'scheduledDate'
-    | 'scheduleId'
-    | 'scheduleStatus'
-    | 'surveyId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'urgencyLevel'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly originalSurvey: $SingleLinkAccessor<FireHazardSurvey>;
-    readonly triggeringDecision: $SingleLinkAccessor<GovernorDecision>;
+    readonly schemeEntry: $SingleLinkAccessor<Cofog032SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CreatedAt'
      */
-    readonly decisionId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,39 +70,39 @@ export namespace ReinspectionSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsOverdue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOverdue: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginalSurveyId'
+     *   display name: 'ReceiptId'
      */
-    readonly originalSurveyId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'RootCid'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleStatus'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduleStatus: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyId'
+     *   display name: 'StorageBackend'
      */
-    readonly surveyId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,47 +112,47 @@ export namespace ReinspectionSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'UrgencyLevel'
-     */
-    readonly urgencyLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReinspectionSchedule, ReinspectionSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Cofog032Receipt, Cofog032Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReinspectionSchedule.Props = keyof ReinspectionSchedule.Props,
-  > = $Osdk.Instance<ReinspectionSchedule, OPTIONS, K>;
+    K extends keyof Cofog032Receipt.Props = keyof Cofog032Receipt.Props,
+  > = $Osdk.Instance<Cofog032Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReinspectionSchedule.Props = keyof ReinspectionSchedule.Props,
+    K extends keyof Cofog032Receipt.Props = keyof Cofog032Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReinspectionSchedule extends $ObjectTypeDefinition {
+export interface Cofog032Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReinspectionSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Cofog032Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReinspectionSchedule.ObjectSet;
-    props: ReinspectionSchedule.Props;
-    linksType: ReinspectionSchedule.Links;
-    strictProps: ReinspectionSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'ReinspectionSchedule';
-    description: 'A scheduled follow-up inspection triggered by a hazard escalation, tracking the timeline and status of the reinspection cycle.';
-    displayName: 'Reinspection Schedule';
+    objectSet: Cofog032Receipt.ObjectSet;
+    props: Cofog032Receipt.Props;
+    linksType: Cofog032Receipt.Links;
+    strictProps: Cofog032Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Cofog032Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for COFOG-03.2.';
+    displayName: 'COFOG-03.2 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +160,30 @@ export interface ReinspectionSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originalSurvey: $ObjectMetadata.Link<FireHazardSurvey, false>;
-      triggeringDecision: $ObjectMetadata.Link<GovernorDecision, false>;
+      schemeEntry: $ObjectMetadata.Link<Cofog032SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,39 +205,39 @@ export interface ReinspectionSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOverdue'
+       *   display name: 'OntologyVerificationState'
        */
-      isOverdue: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginalSurveyId'
+       *   display name: 'ReceiptId'
        */
-      originalSurveyId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'RootCid'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleStatus'
+       *   display name: 'SchemeEntryId'
        */
-      scheduleStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyId'
+       *   display name: 'StorageBackend'
        */
-      surveyId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,31 +247,31 @@ export interface ReinspectionSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
-       */
-      urgencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ReinspectionSchedule';
+    rid: 'ri.Cofog032Receipt';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReinspectionSchedule = {
+export const Cofog032Receipt = {
   type: 'object',
-  apiName: 'ReinspectionSchedule',
+  apiName: 'Cofog032Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReinspectionSchedule',
+    rid: 'ri.Cofog032Receipt',
   },
-} satisfies ReinspectionSchedule & { internalDoNotUseMetadata: { rid: string } } as ReinspectionSchedule;
+} satisfies Cofog032Receipt & { internalDoNotUseMetadata: { rid: string } } as Cofog032Receipt;

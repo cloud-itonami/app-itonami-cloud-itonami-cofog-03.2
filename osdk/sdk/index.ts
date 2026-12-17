@@ -1,21 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  emitInspectionProposal,
-  logInspectionRecord,
-  renderGovernorDecision,
-  scheduleReinspection,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  FireHazardSurvey,
-  GovernorDecision,
-  InspectionProposal,
-  ReinspectionSchedule,
+  Cofog032ConceptNode,
+  Cofog032CrosswalkEdge,
+  Cofog032Receipt,
+  Cofog032SchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
